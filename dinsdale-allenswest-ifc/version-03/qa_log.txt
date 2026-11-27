@@ -1,0 +1,34 @@
+[PASS] 1a IfcAlignment count: 2 alignments: ['DALW_Up_Main', 'DALW_Down_Main']
+[PASS] 1b DALW_Up_Main horizontal layout: 85 IFC segments vs 85 evaluator segments, worst diff 0.00 mm
+[PASS] 1c DALW_Up_Main CAD level: layers: ['RT-Ss_80_70_70-M-RailTrackCentreline3D']
+[PASS] 1b DALW_Down_Main horizontal layout: 87 IFC segments vs 87 evaluator segments, worst diff 0.00 mm
+[PASS] 1c DALW_Down_Main CAD level: layers: ['RT-Ss_80_70_70-M-RailTrackCentreline3D']
+[PASS] 2a Running rails: 4 IfcRail elements: ['Up_Main_North_Rail', 'Up_Main_South_Rail', 'Down_Main_North_Rail', 'Down_Main_South_Rail']
+[PASS] 2b Up_Main_North_Rail continuity: 1 item, 1065 frames, max frame gap 20.0 m, max grade 0.226%, lateral offset spread 0.13 mm
+[PASS] 2b Up_Main_South_Rail continuity: 1 item, 1065 frames, max frame gap 20.0 m, max grade 0.226%, lateral offset spread 0.11 mm
+[PASS] 2b Down_Main_North_Rail continuity: 1 item, 1065 frames, max frame gap 19.8 m, max grade 0.234%, lateral offset spread 0.11 mm
+[PASS] 2b Down_Main_South_Rail continuity: 1 item, 1065 frames, max frame gap 19.8 m, max grade 0.233%, lateral offset spread 0.12 mm
+[PASS] 3 Track extent DIN P1: track runs 389 m before and 7359 m beyond the platform
+[PASS] 3 Track extent DIN P2: track runs 385 m before and 7361 m beyond the platform
+[PASS] 3 Track extent ALW P1: track runs 7352 m before and 393 m beyond the platform
+[PASS] 3 Track extent ALW P2: track runs 7317 m before and 393 m beyond the platform
+[PASS] 4 DIN Platform_1 edge offset / height: edge 730.0 mm from running edge (target 730), top 915.0 mm above rail (target 915)
+[PASS] 4 DIN Platform_2 edge offset / height: edge 729.9 mm from running edge (target 730), top 915.0 mm above rail (target 915)
+[PASS] 5 DIN platform vs track envelope: closest platform vertex 1.447 m from a track centreline (DIN_Platform_2_End_Ramp_West); minimum allowed = half gauge + 730 mm = 1.4475 m
+[PASS] 4 ALW Platform_1 edge offset / height: edge 730.0 mm from running edge (target 730), top 915.0 mm above rail (target 915)
+[PASS] 4 ALW Platform_2 edge offset / height: edge 729.9 mm from running edge (target 730), top 915.0 mm above rail (target 915)
+[PASS] 5 ALW platform vs track envelope: closest platform vertex 1.447 m from a track centreline (ALW_Platform_2_End_Ramp_East); minimum allowed = half gauge + 730 mm = 1.4475 m
+[PASS] 5 DIN AR items vs 1.60 m track envelope (0-4.5 m above rail): none inside
+[PASS] 5 ALW AR items vs 1.60 m track envelope (0-4.5 m above rail): none inside
+[PASS] 5 ES items vs 1.60 m track envelope (0-4.5 m above rail): none inside
+[PASS] 5 EP items vs 1.60 m track envelope (0-4.5 m above rail): none inside
+[PASS] 5 Route CV items vs 1.60 m track envelope (0-4.5 m above rail): none inside
+[PASS] 5 DIN ST items vs 1.60 m track envelope (0-4.5 m above rail): none inside
+[PASS] 5 ALW ST items vs 1.60 m track envelope (0-4.5 m above rail): none inside
+[PASS] 6 DIN station item box clashes: 31 items, 0 overlaps
+[PASS] 6 ALW station item box clashes: 31 items, 0 overlaps
+[PASS] 7 Georeferencing identical in all containers: 1 distinct signature(s): [(434583.0, 513428.0, 55.2, 0.999971, 0.007565, (0.0, 1.0), (54, 30, 53, 968929), (-1, -28, -2, -404230), True)]
+[PASS] 8 DALW_Up_Main vs NR GTCL DSN1/1100: max 0.298 m, mean 0.066 m over 1570 samples (GTCL stated accuracy for SOURCE 'Other': see track_alignment.json)
+[PASS] 8 DALW_Down_Main vs NR GTCL DSN1/2100: max 0.301 m, mean 0.053 m over 1570 samples (GTCL stated accuracy for SOURCE 'Other': see track_alignment.json)
+
+SUMMARY: 32 passed, 0 failed

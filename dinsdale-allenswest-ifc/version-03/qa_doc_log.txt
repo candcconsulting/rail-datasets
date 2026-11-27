@@ -1,0 +1,10 @@
+Files in doc not generated: []
+Files generated not in doc: []
+
+Doc level rows: 32, distinct levels 30
+
+=== Levels used in IFC but NOT in document ===
+
+=== Levels in document but NOT used ===
+
+=== Class / Uniclass mismatches on shared levels ===
