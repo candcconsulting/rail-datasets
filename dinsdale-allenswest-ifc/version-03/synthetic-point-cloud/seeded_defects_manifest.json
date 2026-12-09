@@ -1,0 +1,76 @@
+{
+  "dataset": "DALW Synthetic LiDAR Point Cloud (C&C Solutions)",
+  "source": "dinsdale-allenswest-ifc/version-03 (11 IFC4X3 models)",
+  "license": "C&C Solutions / C&C Consulting (100% synthetic, commercial-safe)",
+  "pointCount": 1743678,
+  "noiseSigmaMm": 6.0,
+  "crsSource": "EPSG:27700 (OSGB36 / ODN)",
+  "crsTileset": "EPSG:4978 (WGS84 ECEF)",
+  "extent": {
+    "southWest": {
+      "latitude": 54.514359689625834,
+      "longitude": -1.4740018379275734
+    },
+    "northEast": {
+      "latitude": 54.52600498659221,
+      "longitude": -1.3556930519737733
+    }
+  },
+  "seededDefects": [
+    {
+      "id": "SF032-DALW-SHIFT-01",
+      "type": "AS_BUILT_DEVIATION",
+      "file": "DALW-CCS-DIN-01-M3-CV-0001.ifc",
+      "globalId": "3s6x5DUNb98Obu7e_8BSAa",
+      "elementName": "DIN_Platform_1_Safety_White_Line",
+      "shiftMm": 80.0,
+      "localCentroid": [
+        2.889,
+        -3.644,
+        0.917
+      ],
+      "description": "Platform surface shifted +80 mm laterally (exceeds 25 mm tolerance)."
+    },
+    {
+      "id": "SF032-DALW-CLASH-01",
+      "type": "INTRUSION_CLASH",
+      "pointCount": 300,
+      "localCentroid": [
+        6810.305,
+        1055.863,
+        -12.776
+      ],
+      "description": "Synthetic overhanging vegetation cluster (~180 mm intrusion at Allens West platform edge)."
+    },
+    {
+      "id": "SF032-DALW-UNMODELLED-01",
+      "type": "UNMODELLED_REALITY",
+      "pointCount": 350,
+      "localCentroid": [
+        6.389,
+        -2.444,
+        1.717
+      ],
+      "description": "Unmodelled 1.2m x 0.8m x 1.6m orange/grey equipment cabinet on Dinsdale platform."
+    },
+    {
+      "id": "SF032-DALW-NOISE-01",
+      "type": "ISOLATED_NOISE_OUTLIER",
+      "pointCount": 3,
+      "localCentroid": [
+        -20.948,
+        -11.016,
+        2.169
+      ],
+      "description": "3 isolated stray points to verify minClusterPoints noise rejection."
+    },
+    {
+      "id": "SF032-DALW-OCCLUDED-01",
+      "type": "INCONCLUSIVE_NO_SCAN_COVERAGE",
+      "file": "DALW-CCS-ALW-01-M3-AR-0001.ifc",
+      "globalId": "04vwAvzcTCnOLpbx8VD0Na",
+      "elementName": "ALW_Bench_P1_West",
+      "description": "100% of surface points intentionally omitted to simulate scanner shadow zone."
+    }
+  ]
+}
