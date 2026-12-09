@@ -218,13 +218,23 @@ def main():
     occluded_element = None
 
     for ifc_path in ifc_files:
+        # Skip GS spatial corridor / precinct zone container (non-physical space volumes)
+        if "-GS-" in ifc_path.name:
+            print(f"  Skipped {ifc_path.name:34s} (Corridor / Precinct spatial zones)", flush=True)
+            continue
+
         is_station = ("-DIN-" in ifc_path.name) or ("-ALW-" in ifc_path.name)
-        is_terrain = "-GS-" in ifc_path.name
-        density = TERRAIN_DENSITY if is_terrain else (STATION_DENSITY if is_station else TRACK_DENSITY)
+        density = STATION_DENSITY if is_station else TRACK_DENSITY
         ifc = ifcopenshell.open(str(ifc_path))
         file_pts = 0
 
-        exclude_types = ["IfcOpeningElement", "IfcSpace"]
+        exclude_types = [
+            "IfcOpeningElement",
+            "IfcSpace",
+            "IfcSpatialZone",
+            "IfcSpatialElement",
+            "IfcSpatialStructureElement",
+        ]
         if "-RUT-00-M3-CV-" in ifc_path.name:
             exclude_types.append("IfcRailing")
         iterator = ifcopenshell.geom.iterator(settings, ifc, min(8, os.cpu_count() or 4), exclude=exclude_types)
@@ -232,8 +242,14 @@ def main():
             while True:
                 shape = iterator.get()
                 el = ifc.by_id(shape.id)
-                if not (el.is_a("IfcOpeningElement") or el.is_a("IfcSpace")):
-                    label = getattr(el, "Name", "") or ""
+                label = getattr(el, "Name", "") or ""
+                low_label = label.lower()
+                is_space_volume = (
+                    el.is_a("IfcOpeningElement")
+                    or el.is_a("IfcSpatialElement")
+                    or any(k in low_label for k in ("corridor", "precinct", "zone", "envelope", "clearance", "gauge"))
+                )
+                if not is_space_volume:
                     ifc_type = el.is_a()
 
                     if occluded_element is None and is_station and ("shelter" in label.lower() or "bench" in label.lower()):
@@ -352,9 +368,10 @@ def main():
     print(f"\nTotal synthetic DALW points: {len(local_xyz):,}")
 
     # Transform local IFC coords -> EPSG:27700 (E, N, H) -> WGS84 ECEF (EPSG:4978)
+    # Note: iTwin IFC Connector syncs DALW vertical datum at 0.0m (without adding IfcMapConversion.OrthogonalHeight=55.2m)
     E = eastings + (local_xyz[:, 0] * cos_t - local_xyz[:, 1] * sin_t) * scale
     N = northings + (local_xyz[:, 0] * sin_t + local_xyz[:, 1] * cos_t) * scale
-    H = ortho_h + local_xyz[:, 2]
+    H = local_xyz[:, 2]
 
     to_ecef = Transformer.from_crs("EPSG:27700", "EPSG:4978", always_xy=True)
     ex, ey, ez = to_ecef.transform(E, N, H)
